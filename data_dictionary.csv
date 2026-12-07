@@ -1,0 +1,32 @@
+column,meaning,type,allowed_values,unit,source,empty_when
+cohort,GEO accession of the dataset,text,GSE92415; GSE206285; GSE23597,,GEO,never
+trial,Trial name,text,PURSUIT-SC; UNIFI; ACT 1,,Publication,never
+nct_id,ClinicalTrials.gov number,text,NCT + 8 digits,,ClinicalTrials.gov,never
+patient_key,Unique patient key: cohort + source patient ID,text,unique,,Derived,never
+source_patient_id,Patient ID exactly as deposited,text,unique within a cohort,,GEO,never
+source_sample_ids,Baseline sample(s) of this patient; two are joined with ';',text,GSM + digits,,GEO,never
+diagnosis,Disease,text,ulcerative colitis,,"GEO, or study design (ACT 1)",never
+diagnosis_code,Disease code,text,MONDO:0005101,,MONDO,never
+diagnosis_status,"Where diagnosis comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+tissue,"Biopsied tissue, at the level of detail the source supports",text,colon; colonic mucosa,,"GEO, or publication (ACT 1)",never
+tissue_code,Tissue code,text,UBERON:0001155; UBERON:0000317,,UBERON,never
+tissue_status,"Where tissue comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+visit,Study visit,text,baseline,,GEO,never
+visit_status,"Where visit comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+arm,Type of treatment assigned,text,active; placebo,,GEO,never
+arm_status,"Where arm comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+drug,"Active ingredient, or placebo",text,golimumab; ustekinumab; infliximab; placebo,,"GEO, or study design (ACT 1)",never
+drug_code,Ingredient code,text,RxNorm:819300; RxNorm:847083; RxNorm:191831,,RxNorm,placebo
+drug_status,"Where drug comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+dose_regimen,"How the dose was set: same for all, by body-weight band, or per kg",text,fixed; weight_tiered; weight_based,,GEO,see status
+dose_regimen_status,"Where dose_regimen comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+dose_mg,Amount of the induction dose,whole number,1 to 1000,mg,GEO,see status
+dose_mg_status,"Where dose_mg comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+dose_mg_per_kg,"Dose per body weight. For weight_tiered this is the nominal target, not the exact dose",whole number,1 to 20,mg/kg,GEO,see status
+dose_mg_per_kg_status,"Where dose_mg_per_kg comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+age_years,Age,whole number,18 to 100,years,GEO,see status
+age_years_status,"Where age_years comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+baseline_mayo,Total Mayo score before treatment; higher means more severe,whole number,0 to 12,points,GEO,see status
+baseline_mayo_status,"Where baseline_mayo comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
+sex,Sex inferred from sex-linked gene expression. NOT reported by the trial,text,male; female,,Derived from expression data,see status
+sex_status,"Where sex comes from, or why it is empty",text,reported; study_level; inferred; not_deposited; not_applicable; uncertain; indeterminate,,mapping.csv,never
